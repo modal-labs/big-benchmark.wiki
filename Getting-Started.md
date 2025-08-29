@@ -47,7 +47,8 @@ So if you ran the vLLM config above, the following command will run experiments 
 id: llama3-vllm-sglang
 base_config:
   model: meta-llama/Llama-3.1-8B-Instruct
-  region: us-chicago-1
+  server_region: us-chicago-1
+  client_region: us-east-1
   llm_server_type:
     - vllm
     - sglang
@@ -65,7 +66,8 @@ For example, we can define a suite of 4 benchmarks (vLLM + data config 1, vLLM +
 id: llama3-data-configs
 base_config:
   model: meta-llama/Llama-3.1-8B-Instruct
-  region: us-chicago-1
+  server_region: us-chicago-1
+  client_region: us-east-1
   llm_server_type:
     - vllm
     - sglang
@@ -81,7 +83,7 @@ Which will yield a plot like this:
 
 ## More complex config examples
 
-Models with 8 billion parameters are getting pretty small these days, so now, let's say we want to use multiple GPUs to benchmark Llama-3.1-70B.
+Models with 8 billion parameters are getting pretty small these days, so now, let's say we want to use multiple GPUs to benchmark Llama-3.1-70B-Instruct.
 To run any LLM inference server with multiple GPUs, you will likely want to set the server's [tensor parallelism](https://huggingface.co/docs/text-generation-inference/en/conceptual/tensor_parallelism), which needs to be passed as a command-line argument.
 🅱️ig 🅱️enchmark supports passing arguments to each LLM server on startup.
 For example, if you wanted to benchmark a 8xH100 configuration with vLLM, you can set it up like this:
@@ -90,7 +92,8 @@ For example, if you wanted to benchmark a 8xH100 configuration with vLLM, you ca
 id: llama3-8xh100-vllm
 base_config:
   model: meta-llama/Llama-3.1-70B-Instruct
-  region: us-chicago-1
+  server_region: us-chicago-1
+  client_region: us-east-1
   llm_server_type: vllm
   data: prompt_tokens=1024,output_tokens=128
   gpu: H100:8
@@ -102,7 +105,6 @@ base_config:
 
 However, if you now want to compare the performance of vLLM, SGLang, and TensorRT-LLM, you'll run into a problem: SGLang and TensorRT-LLM don't use the `--tensor-parallel-size` command-line argument in this way.
 You'll now need to define the configurations for each server individually, each of which will inherit from your `base_config`.
-This is handled for you in TensorRT-LLM, which is generally more difficult to configure.
 
 ```yaml
 id: llama3-8xh100
@@ -119,6 +121,8 @@ configs:
     llm_server_config:
       extra_args: ["--tp", "8"]
   - llm_server_type: tensorrt-llm
+    llm_server_config:
+      extra_args: ["--tp_size", "8"]
 ```
 
 ![Llama-3.1-70B 8xH100 vLLM vs. SGLang vs. TensorRT-LLM benchmarking results](https://raw.githubusercontent.com/modal-labs/big-benchmark/refs/heads/main/configs/getting-started/llama3-8xh100-screenshot.png)
