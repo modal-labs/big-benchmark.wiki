@@ -37,10 +37,10 @@ And you should see a plot like this, which you can adjust using the dropdowns at
 
 ## Benchmarking many configs at once
 
-While the plots look nice, running a single benchmark is pretty boring: 🅱️ig 🅱️enchmark's strength lies in its ability to run many benchmarks at the same time.
+While the plots look nice, running a single benchmark is pretty boring: Big Benchmark's strength lies in its ability to run many benchmarks at the same time.
 For example, we might want to compare the performance of vLLM and SGLang.
-Rather than writing out two separate benchmark configs, we can instead swap out the `llm_server_type` parameter for a list, which 🅱️ig 🅱️enchmark will iterate over.
-If any of the benchmarks you've defined have been run before, 🅱️ig 🅱️enchmark will cache the results and apply them toward the results of this config.
+Rather than writing out two separate benchmark configs, we can instead swap out the `llm_server_type` parameter for a list, which Big Benchmark will iterate over.
+If any of the benchmarks you've defined have been run before, Big Benchmark will cache the results and apply them toward the results of this config.
 So if you ran the vLLM config above, the following command will run experiments with SGLang, but your results files will contain the results from both the vLLM and SGLang experiments:
 
 ```yaml
@@ -59,7 +59,7 @@ base_config:
 ![Llama-3.1-8B vLLM vs. SGLang benchmark results](https://raw.githubusercontent.com/modal-labs/big-benchmark/refs/heads/main/configs/getting-started/llama3-vllm-sglang-screenshot.png)
 
 Now, let's say we also want to compare the performance of different data distributions with each server.
-If we provide 🅱️ig 🅱️enchmark with multiple lists, it will iterate over all combinations of each value in each list.
+If we provide Big Benchmark with multiple lists, it will iterate over all combinations of each value in each list.
 For example, we can define a suite of 4 benchmarks (vLLM + data config 1, vLLM + data config 2, SGLang + data config 1, SGLang + data config 2) like this:
 
 ```yaml
@@ -85,7 +85,7 @@ Which will yield a plot like this:
 
 Models with 8 billion parameters are getting pretty small these days, so now, let's say we want to use multiple GPUs to benchmark Llama-3.1-70B-Instruct.
 To run any LLM inference server with multiple GPUs, you will likely want to set the server's [tensor parallelism](https://huggingface.co/docs/text-generation-inference/en/conceptual/tensor_parallelism), which needs to be passed as a command-line argument.
-🅱️ig 🅱️enchmark supports passing arguments to each LLM server on startup.
+Big Benchmark supports passing arguments to each LLM server on startup.
 For example, if you wanted to benchmark a 8xH100 configuration with vLLM, you can set it up like this:
 
 ```yaml
@@ -127,5 +127,5 @@ configs:
 
 ![Llama-3.1-70B 8xH100 vLLM vs. SGLang vs. TensorRT-LLM benchmarking results](https://raw.githubusercontent.com/modal-labs/big-benchmark/refs/heads/main/configs/getting-started/llama3-8xh100-screenshot.png)
 
-You now know everything you need to know to start writing 🅱️ig 🅱️enchmark configs!
+You now know everything you need to know to start writing Big Benchmark configs!
 Check out the configs in the [`configs`](/configs) directory for more examples of how you can tune vLLM, SGLang, and TensorRT-LLM, and please write an issue, submit a pull request, or send us an email if you have any questions.
