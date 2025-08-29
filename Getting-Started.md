@@ -12,7 +12,7 @@ base_config:
   gpu: H100
 ```
 
-Now, make sure you've deployed 🅱️ig 🅱️enchmark as described in [README.md](/README.md).
+Now, make sure you've deployed 🅱️ig 🅱️enchmark as described in [README.md](https://github.com/modal-labs/big-benchmark/tree/main/README.md).
 Then, you can save this file to `configs/llama.yaml` and run this benchmark config with the following command:
 
 > :warning: This command costs money! The cost will vary depending on the number of configs and the sizes of the models you're benchmarking, but a rough estimate for an H100 Llama-3.1-8B-Instruct vLLM benchmark like this one would be (1 synchronous + 1 throughput + 10 fixed-rate benchmarks) \* (90 second startup + 120 second benchmark) \* ([$0.001097/H100-second](https://modal.com/pricing)) \* ([1.25 region-pinning multiplier](https://modal.com/docs/guide/region-selection)) = $3.46.
@@ -128,4 +128,4 @@ configs:
 ![Llama-3.1-70B 8xH100 vLLM vs. SGLang vs. TensorRT-LLM benchmarking results](https://raw.githubusercontent.com/modal-labs/big-benchmark/refs/heads/main/configs/getting-started/llama3-8xh100-screenshot.png)
 
 You now know everything you need to know to start writing Big Benchmark configs!
-Check out the configs in the [`configs`](/configs) directory for more examples of how you can tune vLLM, SGLang, and TensorRT-LLM, and please write an issue, submit a pull request, or send us an email if you have any questions.
+Check out the configs in the [`configs`](https://github.com/modal-labs/big-benchmark/tree/main/configs) directory for more examples of how you can tune vLLM, SGLang, and TensorRT-LLM, and please write an issue, submit a pull request, or send us an email if you have any questions.
